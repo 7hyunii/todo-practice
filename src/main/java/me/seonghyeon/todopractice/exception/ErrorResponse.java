@@ -1,13 +1,7 @@
 package me.seonghyeon.todopractice.exception;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+public record ErrorResponse (
 
-@Getter
-@RequiredArgsConstructor
-public class ErrorResponse {
-
-    private final String code;
-    private final String message;
-
-}
+    String code,
+    String message
+) {}

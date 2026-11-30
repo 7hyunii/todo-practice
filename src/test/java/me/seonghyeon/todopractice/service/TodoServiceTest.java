@@ -51,10 +51,10 @@ public class TodoServiceTest {
         TodoResponse response = todoService.save(request);
         // then
         // Response DTO 검증
-        assertThat(response.getId()).isEqualTo(1L);
-        assertThat(response.getTitle()).isEqualTo("자바 공부");
-        assertThat(response.getDescription()).isEqualTo("컬렉션 복습하기");
-        assertThat(response.isCompleted()).isFalse();
+        assertThat(response.id()).isEqualTo(1L);
+        assertThat(response.title()).isEqualTo("자바 공부");
+        assertThat(response.description()).isEqualTo("컬렉션 복습하기");
+        assertThat(response.completed()).isFalse();
         // Repository에 전달된 Entity 검증
         verify(todoRepository).save(todoCaptor.capture());
         Todo capturedTodo = todoCaptor.getValue();
@@ -81,10 +81,10 @@ public class TodoServiceTest {
         // then
         assertThat(todos)
                 .extracting(
-                    TodoResponse::getId,
-                    TodoResponse::getTitle,
-                    TodoResponse::getDescription,
-                    TodoResponse::isCompleted
+                    TodoResponse::id,
+                    TodoResponse::title,
+                    TodoResponse::description,
+                    TodoResponse::completed
                 )
                 .containsExactly(
                         tuple(1L, "자바 공부", "컬렉션 복습하기", false),
@@ -104,10 +104,10 @@ public class TodoServiceTest {
         // when
         TodoResponse response = todoService.findById(1L);
         // then
-        assertThat(response.getId()).isEqualTo(1L);
-        assertThat(response.getTitle()).isEqualTo("자바 공부");
-        assertThat(response.getDescription()).isEqualTo("컬렉션 복습하기");
-        assertThat(response.isCompleted()).isFalse();
+        assertThat(response.id()).isEqualTo(1L);
+        assertThat(response.title()).isEqualTo("자바 공부");
+        assertThat(response.description()).isEqualTo("컬렉션 복습하기");
+        assertThat(response.completed()).isFalse();
     }
 
     @DisplayName("할 일 개별 조회 실패(존재하지 않는 ID)")
@@ -137,13 +137,13 @@ public class TodoServiceTest {
         // when
         TodoResponse response = todoService.update(1L, updateRequest);
         // then
-        assertThat(response.getId()).isEqualTo(1L);
-        assertThat(response.getTitle()).isEqualTo("하네스 엔지니어링 공부");
-        assertThat(response.getDescription()).isEqualTo("Codex 공식 문서 정리하기");
-        assertThat(response.isCompleted()).isTrue();
+        assertThat(response.id()).isEqualTo(1L);
+        assertThat(response.title()).isEqualTo("하네스 엔지니어링 공부");
+        assertThat(response.description()).isEqualTo("Codex 공식 문서 정리하기");
+        assertThat(response.completed()).isTrue();
             // todo1 자체가 바뀌었는지 확인
-        assertThat(todo1.getTitle()).isEqualTo(updateRequest.getTitle());
-        assertThat(todo1.getDescription()).isEqualTo(updateRequest.getDescription());
+        assertThat(todo1.getTitle()).isEqualTo(updateRequest.title());
+        assertThat(todo1.getDescription()).isEqualTo(updateRequest.description());
     }
 
     @DisplayName("할 일 수정 실패(존재하지 않는 ID)")
@@ -173,8 +173,8 @@ public class TodoServiceTest {
         TodoResponse firstResponse = todoService.toggleCompleted(1L);
         TodoResponse secondResponse = todoService.toggleCompleted(1L);
         // then
-        assertThat(firstResponse.isCompleted()).isTrue();
-        assertThat(secondResponse.isCompleted()).isFalse();
+        assertThat(firstResponse.completed()).isTrue();
+        assertThat(secondResponse.completed()).isFalse();
     }
 
     @DisplayName("할 일 삭제 성공")

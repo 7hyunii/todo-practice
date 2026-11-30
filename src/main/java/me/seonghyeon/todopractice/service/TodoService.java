@@ -21,20 +21,20 @@ public class TodoService {
     // 할 일 등록
     public TodoResponse save(TodoSaveRequest todoSaveRequest) {
         Todo savedTodo = todoRepository.save(todoSaveRequest.toEntity());
-        return new TodoResponse(savedTodo);
+        return TodoResponse.from(savedTodo);
     }
 
     // 할 일 전체 조회
     public List<TodoResponse> findAll() {
         return todoRepository.findAll(Sort.by("id"))
                 .stream()
-                .map(TodoResponse::new)
+                .map(TodoResponse::from)
                 .toList();
     }
 
     // 할 일 개별 조회
     public TodoResponse findById(Long id) {
-        return new TodoResponse(findTodoOrThrow(id));
+        return TodoResponse.from(findTodoOrThrow(id));
     }
 
     // 할 일 수정
@@ -42,10 +42,10 @@ public class TodoService {
     public TodoResponse update(Long id, TodoSaveRequest todoSaveRequest) {
         Todo todo = findTodoOrThrow(id);
         todo.update(
-                todoSaveRequest.getTitle(),
-                todoSaveRequest.getDescription()
+                todoSaveRequest.title(),
+                todoSaveRequest.description()
         );
-        return new TodoResponse(todo);
+        return TodoResponse.from(todo);
     }
 
     // 할 일 완료 상태 변경
@@ -53,7 +53,7 @@ public class TodoService {
     public TodoResponse toggleCompleted(Long id) {
         Todo todo = findTodoOrThrow(id);
         todo.toggleCompleted();
-        return new TodoResponse(todo);
+        return TodoResponse.from(todo);
     }
 
     // 할 일 삭제
